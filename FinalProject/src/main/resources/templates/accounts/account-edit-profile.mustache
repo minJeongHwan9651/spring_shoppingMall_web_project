@@ -1,0 +1,138 @@
+
+{{>layouts/_header}}
+
+<!--start page content-->
+<div class="page-content">
+
+
+   <!--start breadcrumb-->
+   <div class="py-4 border-bottom">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0"> 
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/account">Account</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Profile</li>
+        </ol>
+      </nav>
+    </div>
+   </div>
+   <!--end breadcrumb-->
+
+
+   <!--start product details-->
+   <section class="section-padding">
+    <div class="container">
+      <div class="d-flex align-items-center px-3 py-2 border mb-4">
+        <div class="text-start">
+          <h4 class="mb-0 h4 fw-bold">Account - Edit Profile</h4>
+       </div>
+      </div>
+      <div class="btn btn-dark btn-ecomm d-xl-none position-fixed top-50 start-0 translate-middle-y"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbarFilter"><span><i class="bi bi-person me-2"></i>Account</span></div>
+       <div class="row">
+          {{>layouts/_sidebar}}
+          <div class="col-12 col-xl-7">
+            <div class="card rounded-0">
+              <div class="card-body p-lg-5">
+                  {{#successMessage}}
+                      <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                          <div class="d-flex align-items-center">
+                              <div class="fs-3 text-success"><i class="bi bi-exclamation-circle-fill"></i></div>
+                              <div class="ms-3">
+                                  <div class="text-success fw-bold">Success</div>
+                                  <div>{{successMessage}}</div>
+                              </div>
+                          </div>
+                          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                  {{/successMessage}}
+
+                  {{#errorMessage}}
+                      <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                          <div class="d-flex align-items-center">
+                              <div class="fs-3 text-danger"><i class="bi bi-exclamation-circle-fill"></i></div>
+                              <div class="ms-3">
+                                  <div class="text-danger fw-bold">Error</div>
+                                  <div>{{errorMessage}}</div>
+                              </div>
+                          </div>
+                          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                  {{/errorMessage}}
+                  <h5 class="mb-0 fw-bold">Edit Details</h5>
+                  <hr>
+                   <form action="/account/edit" method="post">
+                       {{#member}}
+                     <div class="row row-cols-1 g-3">
+                        <div class="col">
+                          <div class="form-floating">
+                            <input type="text" class="form-control rounded-0" id="floatingInputName" name="username" placeholder="Name" value="{{username}}">
+                            <label for="floatingInputName">Name</label>
+                          </div>
+                        </div>
+                        <div class="col">
+                          <div class="form-floating">
+                            <input type="text" class="form-control rounded-0" id="floatingInputNumber" name="phone" placeholder="Name" value="{{phone}}">
+                            <label for="floatingInputNumber">Mobile Number</label>
+                          </div>
+                        </div>
+                        <div class="col">
+                          <div class="form-floating">
+                            <input type="text" class="form-control rounded-0" id="floatingInputEmail" name="email" placeholder="Email" value="{{email}}">
+                            <label for="floatingInputEmail">Email</label>
+                          </div>
+                        </div>
+                        <div class="col">
+                          <button type="submit" class="btn btn-dark py-3 btn-ecomm w-100">Save Details</button>
+                        </div>
+                        <div class="col">
+                          <button type="button" class="btn btn-outline-dark py-3 btn-ecomm w-100" data-bs-toggle="modal" data-bs-target="#ChangePasswordModal">Change Password</button>
+                        </div>
+                     </div>
+                       {{/member}}
+                   </form>
+              </div>
+            </div>
+          </div>
+       </div><!--end row-->
+    </div>
+  </section>
+   <!--start product details-->
+
+
+   <!-- Change Password Modal -->
+    <div class="modal" id="ChangePasswordModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-0">
+          <div class="modal-body">
+            <h5 class="fw-bold mb-3">Change Password</h5>
+            <hr>
+              <form action="/account/change-password" method="post">
+                <div class="form-floating mb-3">
+                  <input type="password" class="form-control rounded-0" id="floatingInputOldPass" name="oldPassword" placeholder="Old Password" required>
+                  <label for="floatingInputOldPass">Old Password</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="password" class="form-control rounded-0" id="floatingInputNewPass" name="newPassword" placeholder="New Password" required>
+                  <label for="floatingInputNewPass">New Password</label>
+                </div>
+                <div class="form-floating mb-3">
+                  <input type="password" class="form-control rounded-0" id="floatingInputConPass" name="confirmPassword" placeholder="Confirm Password" required>
+                  <label for="floatingInputConPass">Confirm Password</label>
+                </div>
+                <div class="d-grid gap-3 w-100">
+                  <button type="submit" class="btn btn-dark py-3 btn-ecomm">Change</button>
+                  <button type="button" class="btn btn-outline-dark py-3 btn-ecomm" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                </div>
+              </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end Change Password Modal -->
+
+
+ </div>
+  <!--end page content-->
+
+{{>layouts/_footer}}

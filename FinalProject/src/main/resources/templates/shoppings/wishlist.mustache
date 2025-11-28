@@ -1,0 +1,71 @@
+{{>layouts/_header}}
+
+<!--start page content-->
+<div class="page-content">
+
+
+   <!--start breadcrumb-->
+   <div class="py-4 border-bottom">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0"> 
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/shop">Shop</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Wishlist </li>
+        </ol>
+      </nav>
+    </div>
+   </div>
+   <!--end breadcrumb-->
+
+
+   <!--start product wishlist-->
+   <section class="section-padding">
+    <div class="container">
+      <div class="d-flex align-items-center px-3 py-2 border mb-4">
+        <div class="text-start">
+          <h4 class="mb-0 h4 fw-bold">Wishlist (10 Items)</h4>
+       </div>
+       <div class="ms-auto">
+           <a href="/shop" class="btn btn-light btn-ecomm">Continue Shopping</a>
+       </div>
+      </div>
+
+     <div class="similar-products">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 row-cols-xxl-5 g-4">
+
+          {{#wishlistItems}}
+              <div class="col">
+                  <div class="card rounded-0">
+                      <a href="/wishlist/delete/{{id}}" class="btn-close wishlist-close position-absolute end-0 top-0" aria-label="Close"></a>
+
+                      <a href="/shop/{{productId}}">
+                          <img src="{{imageUrl}}" alt="{{productName}}" class="card-img-top rounded-0">
+                      </a>
+                      <div class="card-body border-top text-center">
+                          <p class="mb-0 product-short-name">{{productName}}</p>
+                          <div class="product-price d-flex align-items-center gap-2 mt-2 justify-content-center">
+                              <div class="h6 fw-bold">${{price}}</div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          {{/wishlistItems}}
+          {{^wishlistItems}}
+              <div class="col-12 text-center py-5">
+                  <p>위시리스트가 비어있습니다.</p>
+              </div>
+          {{/wishlistItems}}
+
+      </div>
+      <!--end row-->
+    </div>
+    </div>
+  </section>
+   <!--start product details-->
+
+
+ </div>
+  <!--end page content-->
+
+{{>layouts/_footer}}

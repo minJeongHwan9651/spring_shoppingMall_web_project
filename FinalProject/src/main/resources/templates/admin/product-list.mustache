@@ -1,0 +1,53 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">상품 관리</h2>
+        <a href="/admin/products/new" class="btn btn-dark">
+            <i class="bi bi-plus-lg"></i> 신규 상품 등록
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>이미지</th>
+                        <th>상품명</th>
+                        <th>카테고리ID</th>
+                        <th>가격</th>
+                        <th>재고</th>
+                        <th>관리</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {{#products}}
+                        <tr>
+                            <td>{{id}}</td>
+                            <td>
+                                <img src="{{imageUrl}}" width="50" height="50" class="rounded"
+                                     onerror="this.src='https://via.placeholder.com/50'">
+                            </td>
+                            <td class="fw-bold">{{name}}</td>
+                            <td>{{categoryId}}</td> <td>${{price}}</td>
+                            <td>
+                                <span class="badge bg-secondary">{{stock}}</span>
+                            </td>
+                            <td>
+                                <a href="/admin/products/edit/{{id}}" class="btn btn-sm btn-outline-primary">수정</a>
+                            </td>
+                        </tr>
+                    {{/products}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+{{>layouts/_footer}}

@@ -1,0 +1,41 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+    <div class="container py-5">
+        <h3 class="fw-bold mb-4">문의 상세 내용</h3>
+
+        <div class="card mb-4">
+            <div class="card-header bg-light">
+                <strong>Q. {{qna.name}}님의 문의</strong>
+                <span class="float-end text-muted small">{{qna.formattedDate}}</span>
+            </div>
+            <div class="card-body">
+                <p class="card-text">{{qna.message}}</p>
+            </div>
+        </div>
+
+        {{#qna.hasAnswer}}
+            <div class="card border-primary mb-4">
+                <div class="card-header bg-primary text-white">
+                    <strong>A. 관리자 답변</strong>
+                    <span class="float-end small">{{qna.answerDate}}</span>
+                </div>
+                <div class="card-body bg-light">
+                    <p class="card-text">{{qna.answerContent}}</p>
+                </div>
+            </div>
+        {{/qna.hasAnswer}}
+
+        {{^qna.hasAnswer}}
+            <div class="alert alert-secondary text-center" role="alert">
+                아직 답변이 등록되지 않았습니다. 조금만 기다려주세요!
+            </div>
+        {{/qna.hasAnswer}}
+
+        <div class="d-flex justify-content-between mt-3">
+            <a href="/contact-us/list" class="btn btn-secondary">목록으로</a>
+        </div>
+    </div>
+</div>
+
+{{>layouts/_footer}}

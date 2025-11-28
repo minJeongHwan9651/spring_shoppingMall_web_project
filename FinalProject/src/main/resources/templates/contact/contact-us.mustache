@@ -1,0 +1,93 @@
+{{>layouts/_header}}
+
+<!--start page content-->
+<div class="page-content">
+
+
+   <!--start breadcrumb-->
+   <div class="py-4 border-bottom">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0"> 
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+        </ol>
+      </nav>
+    </div>
+   </div>
+   <!--end breadcrumb-->
+
+
+   <!--start product details-->
+   <section class="section-padding">
+    <div class="container">
+       <div class="separator my-3">
+        <div class="line"></div>
+        <h3 class="mb-0 h3 fw-bold">Contact Us</h3>
+        <div class="line"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <div class="p-4 border">
+            <form action="contact-us" method="POST">
+              <div class="form-body">
+                <h4 class="mb-0 fw-bold">Drop Us a Line</h4>
+                <div class="my-3 border-bottom"></div>
+                <div class="mb-3">
+                  <label class="form-label">Enter Your Name</label>
+                  <input type="text" name="name" class="form-control rounded-0" value = "{{member.username}}" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Enter Email</label>
+                  <input type="text" name="email" class="form-control rounded-0" value = "{{member.email}}" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Phone Number</label>
+                  <input type="text" name="phoneNumber" class="form-control rounded-0" value = "{{member.phone}}" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control rounded-0" name="message" rows="4" cols="4" required></textarea>
+                </div>
+                <div class="mb-0">
+                  <button type="submit" class="btn btn-dark btn-ecomm">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="p-3 border">
+            <div class="address mb-3">
+              <h5 class="mb-0 fw-bold">Address</h5>
+              <p class="mb-0 font-12">71 Street Name, City, Australia</p>
+            </div>
+            <hr>
+            <div class="phone mb-3">
+              <h5 class="mb-0 fw-bold">Phone</h5>
+              <p class="mb-0 font-13">Toll Free (042) 472-796</p>
+              <p class="mb-0 font-13">Mobile : +82-2105-0308</p>
+            </div>
+            <hr>
+            <div class="email mb-3">
+              <h5 class="mb-0 fw-bold">Email</h5>
+              <p class="mb-0 font-13">qwertty40@naver.com</p>
+            </div>
+            <hr>
+            <div class="working-days mb-0">
+              <h5 class="mb-0 fw-bold">Working Days</h5>
+              <p class="mb-0 font-13">Mon - FRI / 9:30 AM - 6:30 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+   <!--start product details-->
+
+ </div>
+  <!--end page content-->
+
+{{>layouts/_footer}}

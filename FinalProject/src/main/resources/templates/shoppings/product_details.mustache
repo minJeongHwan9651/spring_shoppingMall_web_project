@@ -1,0 +1,97 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+
+
+    <div class="py-4 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/shop">Shop</a></li> <li class="breadcrumb-item active" aria-current="page">{{product.name}}</li> </ol>
+            </nav>
+        </div>
+    </div>
+    <section class="py-4">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-8 col-xl-6">
+                    <div class="product-images">
+                        <div class="product-zoom-images">
+                            <div class="row row-cols-1 g-1">
+                                <div class="col">
+                                    <div class="img-thumb-container overflow-hidden position-relative" data-fancybox="gallery" data-src="{{product.imageUrl}}">
+                                        <img src="{{product.imageUrl}}" class="img-fluid" alt="{{product.name}}">
+                                    </div>
+                                </div>
+                            </div></div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-5">
+                    <div class="product-info">
+                        <h4 class="product-title fw-bold mb-1">{{product.name}}</h4>
+                        <p class="mb-0">남아있는 재고: {{product.stock}}</p>
+                        <hr>
+                        <div class="product-price d-flex align-items-center gap-3">
+                            <div class="h4 fw-bold">${{product.price}}</div>
+
+                        </div>
+                        <p class="fw-bold mb-0 mt-1 text-success">inclusive of all taxes</p>
+
+                        <div class="cart-buttons mt-3">
+                            <div class="buttons d-flex flex-column flex-lg-row gap-3 mt-4">
+                                <a href="javascript:;" onclick="addToCart({{product.id}})" class="btn btn-lg btn-dark btn-ecomm px-5 py-3 col-lg-6"><i class="bi bi-basket2 me-2"></i>Add to Bag</a>
+                                <a href="javascript:;" onclick="addToWishlist({{product.id}})" class="btn btn-lg btn-outline-dark btn-ecomm px-5 py-3"><i class="bi bi-suit-heart me-2"></i>Wishlist</a>
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <div class="product-info">
+                            <h6 class="fw-bold mb-3">Product Details</h6>
+                            <p class="mb-1">{{product.description}}</p>
+                        </div>
+                        <hr class="my-3">
+                    </div>
+                </div>
+            </div></div>
+    </section>
+</div>
+
+<script>
+    // 장바구니 담기 함수
+    function addToCart(productId) {
+        // 1. 페이지에 수량 입력칸(name="quantity")이 있는지 찾음 (상세페이지용)
+        let quantity = 1;
+        const quantityInput = document.querySelector('input[name="quantity"]');
+        if (quantityInput) {
+            quantity = quantityInput.value;
+        }
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/cart/add/' + productId;
+
+        // 3. 수량 데이터 추가
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'quantity';
+        input.value = quantity;
+        form.appendChild(input);
+
+        // 5. 전송
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    // 위시리스트 추가 함수
+    function addToWishlist(productId) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/wishlist/add/' + productId;
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+
+{{>layouts/_footer}}

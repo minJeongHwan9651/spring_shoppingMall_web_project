@@ -1,0 +1,58 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+<div class="container py-5">
+    <h2 class="fw-bold">FAQ 관리</h2>
+
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <strong>작성자: {{qna.name}}</strong>
+            <span class="float-end text-muted">{{qna.formattedDate}}</span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">문의 내용</h5>
+            <p class="card-text border p-3 bg-white" style="min-height: 100px;">{{qna.message}}</p>
+
+            <ul class="list-group list-group-flush mt-3">
+                <li class="list-group-item">이메일: {{qna.email}}</li>
+                <li class="list-group-item">전화번호: {{qna.phone}}</li> </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <i class="bi bi-chat-dots me-2"></i> 관리자 답변
+        </div>
+        <div class="card-body">
+
+            {{#qna.hasAnswer}}
+                <div class="alert alert-success">
+                    <h6 class="alert-heading fw-bold">등록된 답변</h6>
+                    <p class="mb-0">{{qna.answerContent}}</p>
+                    <hr>
+                    <small class="mb-0 text-muted">답변일: {{qna.answerDate}}</small>
+                </div>
+                <a href="/admin/qna/list" class="btn btn-secondary">목록으로</a>
+            {{/qna.hasAnswer}}
+
+            {{^qna.hasAnswer}}
+                <form action="/admin/qna/answer" method="post">
+                    <input type="hidden" name="qnaId" value="{{qna.id}}">
+
+                    <div class="mb-3">
+                        <label for="answerContent" class="form-label fw-bold">답변 내용 작성</label>
+                        <textarea class="form-control" id="answerContent" name="content" rows="6" placeholder="고객님께 친절한 답변을 남겨주세요." required></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="/admin/qna/list" class="btn btn-outline-secondary">취소</a>
+                        <button type="submit" class="btn btn-primary">답변 등록</button>
+                    </div>
+                </form>
+            {{/qna.hasAnswer}}
+
+        </div>
+    </div>
+</div>
+</div>
+{{>layouts/_footer}}

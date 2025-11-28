@@ -1,0 +1,16 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+    <div class="container py-5 text-center">
+        <div class="display-1 text-danger mb-4"><i class="bi bi-exclamation-triangle"></i></div>
+        <h2 class="fw-bold">오류가 발생했습니다.</h2>
+        <p class="lead text-muted mt-3">{{errorMessage}}</p>
+
+        <div class="mt-5">
+            <a href="/" class="btn btn-dark btn-ecomm px-5">홈으로 돌아가기</a>
+            <a href="javascript:history.back()" class="btn btn-outline-dark btn-ecomm px-5">이전 페이지</a>
+        </div>
+    </div>
+</div>
+
+{{>layouts/_footer}}

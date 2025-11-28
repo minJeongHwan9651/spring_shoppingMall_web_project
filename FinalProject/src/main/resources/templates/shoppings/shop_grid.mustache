@@ -1,0 +1,102 @@
+
+{{>layouts/_header}}
+
+<!--start page content-->
+<div class="page-content">
+
+
+   <!--start breadcrumb-->
+   <div class="py-4 border-bottom">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0"> 
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Shop</li>
+        </ol>
+      </nav>
+    </div>
+   </div>
+   <!--end breadcrumb-->
+
+
+   <!--start product grid-->
+   <section class="py-4">
+    <h5 class="mb-0 fw-bold d-none">Product Grid</h5>
+    <div class="container">
+      <div class="btn btn-dark btn-ecomm d-xl-none position-fixed top-50 start-0 translate-middle-y"  data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbarFilter"><span><i class="bi bi-funnel me-1"></i> Filters</span></div>
+       <div class="row">
+          <div class="col-12">
+            <div class="shop-right-sidebar">
+              <div class="product-grid mt-4">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                    {{#products}}
+                  <div class="col">
+                    <div class="card border shadow-none">
+                      <div class="position-relative overflow-hidden">
+                        <div class="product-options d-flex align-items-center justify-content-center gap-2 mx-auto position-absolute bottom-0 start-0 end-0">
+                          <a href="javascript:;" onclick="addToWishlist({{id}})"><i class="bi bi-heart"></i></a>
+                          <a href="javascript:;" onclick="addToCart({{id}})"><i class="bi bi-basket3"></i></a>
+                          <a href="/shop/{{id}}"><i class="bi bi-zoom-in"></i></a>
+                        </div>
+                        <a href="/shop/{{id}}">
+                          <img src="{{imageUrl}}" class="card-img-top" alt="{{name}}">
+                        </a>
+                      </div>
+                      <div class="card-body border-top">
+                        <h5 class="mb-1 fw-bold product-short-title">{{name}}</h5>
+                        <p class="mb-1 product-short-name">{{createdAt}}</p>
+                        <div class="product-price d-flex align-items-center gap-2 mt-1">
+                          <div class="h6 fw-bold">${{price}}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                        {{/products}}
+              </div><!--end row-->
+            </div>
+
+            </div>
+          </div>
+       </div><!--end row-->
+    </div>
+  </section>
+   <!--start product details-->
+
+
+  
+  
+ </div>
+  <!--end page content-->
+
+<script>
+    // 장바구니 담기 함수
+    function addToCart(productId) {
+        // 1. 페이지에 수량 입력칸(name="quantity")이 있는지 찾음 (상세페이지용)
+        let quantity = 1;
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/cart/add/' + productId;
+
+        // 3. 수량 데이터 추가
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'quantity';
+        input.value = quantity;
+        form.appendChild(input);
+
+        // 5. 전송
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    // 위시리스트 추가 함수
+    function addToWishlist(productId) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/wishlist/add/' + productId;
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+
+{{>layouts/_footer}}

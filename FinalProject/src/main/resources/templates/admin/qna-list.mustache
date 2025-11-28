@@ -1,0 +1,39 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+<div class="container py-5">
+    <h2 class="fw-bold">FAQ 관리</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark text-center">
+            <tr>
+                <th>ID</th>
+                <th>상태</th>
+                <th>작성자</th>
+                <th>제목/내용</th>
+                <th>작성일</th>
+                <th>관리</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{#qnaList}}
+                <tr>
+                    <td class="text-center">{{id}}</td>
+                    <td class="text-center">
+                        {{#hasAnswer}}<span class="badge bg-success">답변완료</span>{{/hasAnswer}}
+                        {{^hasAnswer}}<span class="badge bg-danger">답변대기</span>{{/hasAnswer}}
+                    </td>
+                    <td class="text-center">{{name}}</td>
+                    <td>{{message}}</td> <td class="text-center small">{{formattedDate}}</td>
+                    <td class="text-center">
+                        <a href="/admin/qna/{{id}}" class="btn btn-sm btn-primary">상세/답변</a>
+                    </td>
+                </tr>
+            {{/qnaList}}
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+{{>layouts/_footer}}

@@ -1,0 +1,109 @@
+{{> layouts/_header}}
+
+<div class="page-content">
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">회원 관리 (Admin)</h2>
+            <a href="/" class="btn btn-outline-dark px-4">Home</a>
+        </div>
+
+        <!-- 알림 메시지 영역 -->
+        {{#successMessage}}
+            <div class="alert alert-success border-0 bg-success fade show py-2">
+                <div class="d-flex align-items-center">
+                    <div class="fs-3 text-white"><i class="bi bi-check-circle-fill"></i></div>
+                    <div class="ms-3">
+                        <div class="text-white">{{successMessage}}</div>
+                    </div>
+                </div>
+            </div>
+        {{/successMessage}}
+
+        {{#errorMessage}}
+            <div class="alert alert-danger border-0 bg-danger fade show py-2">
+                <div class="d-flex align-items-center">
+                    <div class="fs-3 text-white"><i class="bi bi-exclamation-circle-fill"></i></div>
+                    <div class="ms-3">
+                        <div class="text-white">{{errorMessage}}</div>
+                    </div>
+                </div>
+            </div>
+        {{/errorMessage}}
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>이메일</th>
+                            <th>이름</th>
+                            <th>전화번호</th>
+                            <th>권한</th>
+                            <th>가입일</th> <!-- DTO에서 String으로 변환해서 주는 것을 권장 -->
+                            <th>관리</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {{#members}}
+                            <tr>
+                                <td>{{id}}</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="product-box border">
+                                            <i class="bi bi-person fs-4 text-secondary"></i>
+                                        </div>
+                                        <div class="product-info">
+                                            <h6 class="product-name mb-1">{{email}}</h6>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{username}}</td>
+                                <td>{{phone}}</td>
+                                <td>
+                                    <!-- Mustache는 조건문이 약하므로 JS로 색상 처리하거나 단순 텍스트 출력 -->
+                                    <span class="badge rounded-pill bg-dark role-badge">{{role}}</span>
+                                </td>
+                                <td>{{registrationDate}}</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3 fs-6">
+                                        <a href="/admin/members/{{id}}" class="text-primary" data-bs-toggle="tooltip" data-bs-placement="bottom" title="" data-bs-original-title="Edit info" aria-label="Edit">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {{/members}}
+
+                        {{^members}}
+                            <tr>
+                                <td colspan="7" class="text-center py-4">회원이 없습니다.</td>
+                            </tr>
+                        {{/members}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 권한에 따라 배지 색상을 다르게 주는 스크립트 -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const badges = document.querySelectorAll('.role-badge');
+        badges.forEach(badge => {
+            if (badge.textContent.trim() === 'ROLE_ADMIN') {
+                badge.classList.remove('bg-dark');
+                badge.classList.add('bg-danger'); // 관리자는 빨간색
+            } else {
+                badge.classList.remove('bg-dark');
+                badge.classList.add('bg-primary'); // 일반 유저는 파란색
+            }
+        });
+    });
+</script>
+
+{{> layouts/_footer}}

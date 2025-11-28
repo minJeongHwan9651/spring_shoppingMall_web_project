@@ -1,0 +1,68 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">상품 정보 수정</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <form action="/admin/products/edit/{{product.id}}" method="post" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">카테고리</label>
+                            <select class="form-select" name="categoryId">
+                                {{#categories}}
+                                    <option value="{{id}}">{{name}}</option>
+                                {{/categories}}
+                            </select>
+                            <div class="form-text">변경할 경우에만 선택하세요.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">상품명</label>
+                            <input type="text" class="form-control" name="name" value="{{product.name}}" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">가격 ($)</label>
+                                <input type="number" class="form-control" name="price" step="0.01" value="{{product.price}}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">재고 수량</label>
+                                <input type="number" class="form-control" name="stock" value="{{product.stock}}" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">상품 설명</label>
+                            <textarea class="form-control" name="description" rows="5" required>{{product.description}}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">상품 이미지</label>
+                            <div class="mb-2">
+                                <img src="{{product.imageUrl}}" width="100" class="rounded border">
+                                <span class="text-muted ms-2">현재 이미지</span>
+                            </div>
+                            <input type="file" class="form-control" name="imageFile" accept="image/*">
+                            <div class="form-text">이미지를 변경하려면 파일을 선택하세요. (선택 안 하면 기존 유지)</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/admin/products" class="btn btn-secondary">취소</a>
+                            <button type="submit" class="btn btn-primary px-4">수정 완료</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+{{>layouts/_footer}}

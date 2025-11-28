@@ -1,0 +1,63 @@
+{{>layouts/_header}}
+
+<div class="page-content">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">신규 상품 등록</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <form action="/admin/products/new" method="post" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">카테고리</label>
+                            <select class="form-select" name="categoryId" required>
+                                <option value="">카테고리를 선택하세요</option>
+                                {{#categories}}
+                                    <option value="{{id}}">{{name}}</option>
+                                {{/categories}}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">상품명</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">가격 ($)</label>
+                                <input type="number" class="form-control" name="price" step="0.01" min="0" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">재고 수량</label>
+                                <input type="number" class="form-control" name="stock" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">상품 설명</label>
+                            <textarea class="form-control" name="description" rows="5" required></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">상품 이미지</label>
+                            <input type="file" class="form-control" name="imageFile" accept="image/*" required>
+                            <div class="form-text">jpg, png, webp 파일만 업로드 가능합니다.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/admin/products" class="btn btn-secondary">취소</a>
+                            <button type="submit" class="btn btn-primary px-4">상품 등록</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{{>layouts/_footer}}
